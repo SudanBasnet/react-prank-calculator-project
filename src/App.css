@@ -1,0 +1,181 @@
+:root {
+  --primaryClr: green;
+  --secondaryClr: lightgreen;
+  --trcClr: yellow;
+}
+
+body {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+/* for every single element if we apply margin, padding its not gonna break the Design */
+* {
+  box-sizing: border-box;
+}
+
+.arbutus-regular {
+  font-family: "Arbutus", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.wrapper {
+  background: linear-gradient(var(--trcClr), var(--primaryClr));
+  min-height: 100vh;
+}
+
+.calculator {
+  background: rgb(180, 173, 173);
+  width: 400px;
+  padding: 2rem 1.5rem;
+  border-radius: 10px;
+  display: grid;
+  gap: 1rem;
+  grid-template-areas:
+    "display display display display"
+    "ac c per divide"
+    "btn7 btn8 btn9 mul"
+    "btn4 btn5 btn6 minus"
+    "btn1 btn2 btn3 plus"
+    "zero dot equal equal";
+  transform: perspective(70rem) rotateX(30deg);
+  animation: moving 1s;
+}
+
+.display {
+  background: var(--secondaryClr);
+  padding: 1rem;
+  font-size: 1.5rem;
+  text-align: end;
+  font-weight: bolder;
+  box-shadow: 0 10px 10px rgba(71, 70, 70, 0.492);
+  grid-area: display;
+}
+
+.calculator .btn {
+  background: var(--trcClr);
+  height: 50px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 10px rgba(71, 70, 70, 0.492);
+}
+
+.calculator .btn:hover {
+  cursor: pointer;
+  background: var(--secondaryClr);
+  transition: all 0.3s;
+}
+
+.btm-ac {
+  grid-area: ac;
+}
+
+.btm-c {
+  grid-area: c;
+}
+
+.btm-per {
+  grid-area: per;
+}
+
+.btm-divide {
+  grid-area: divide;
+}
+
+.btm-7 {
+  grid-area: btn7;
+}
+
+.btm-8 {
+  grid-area: btn8;
+}
+
+.btm-9 {
+  grid-area: btn9;
+}
+
+.btm-x {
+  grid-area: mul;
+}
+
+.btm-4 {
+  grid-area: btn4;
+}
+
+.btm-5 {
+  grid-area: btn5;
+}
+
+.btm-6 {
+  grid-area: btn6;
+}
+
+.btm-minus {
+  grid-area: minus;
+}
+
+.btm-1 {
+  grid-area: btn1;
+}
+
+.btm-2 {
+  grid-area: btn2;
+}
+
+.btm-3 {
+  grid-area: btn3;
+}
+
+.btm-plus {
+  grid-area: plus;
+}
+
+.btm-0 {
+  grid-area: zero;
+}
+
+.btm-dot {
+  grid-area: dot;
+}
+
+.btm-equal {
+  grid-area: equal;
+}
+
+.prank {
+  background: red;
+  color: white;
+  animation: shake 0.5s;
+}
+
+@keyframes shake {
+  0% {
+    transform: translate(10px);
+  }
+  50% {
+    transform: translate(-10px);
+  }
+  80% {
+    transform: translate(10px);
+  }
+  100% {
+    transform: translate(-10px);
+  }
+}
+
+@keyframes moving {
+  0% {
+    transform: perspective(10rem) rotateX(30deg);
+  }
+  100% {
+    transform: perspective(70rem) rotateX(30deg);
+  }
+}
